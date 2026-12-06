@@ -44,11 +44,14 @@
 <script>
 /* ===== Free Myth-Buster Cards: settings =====
    entry         'hard' = the page stays hidden until the visitor leaves first name, email and age
-                          (the public site uses 'hard')
+                          (the public site used 'hard' until December 6, 2026)
                  'soft' = the same window, with a small "No thanks, show me the book" link
-                 'off'  = no window on arrival
+                 'off'  = no window on arrival: everyone can open the page (the public site uses 'off')
                  The page address can't change this. ?gate=reset forgets this browser's sign-up
                  so you can test again.
+   welcomePop    seconds after arrival before the free-cards window opens for visitors who haven't signed up
+                 (0 = never). It opens once per visit and closes with X, "No thanks", Esc or a click outside.
+                 A visitor who has seen it once in this visit is not asked again before Amazon or on exit.
    beforeAmazon  true = visitors who haven't signed up see the bonus window when they click Buy on Amazon
    exitIntent    true = on desktop, the bonus window opens once when the mouse leaves the page
    heroLead      true = the free cards become the main button at the top (paid ads); also ?hero=lead
@@ -67,7 +70,8 @@
                  open the page, and nothing about them is sent or stored (COPPA). Their browser
                  remembers the answer for 24 hours, so the age can't simply be changed and resent. */
 window.LEADS = {
-  entry: 'hard',
+  entry: 'off',
+  welcomePop: 5,
   beforeAmazon: true,
   exitIntent: true,
   heroLead: false,
@@ -78,7 +82,7 @@ window.LEADS = {
   metaPixelId: '',
   consentText: 'Yes, add me to the Curious Kids list: occasional emails about 100,000 Whys for Kids and the next books. Unsubscribe anytime.',
   consentVersion: '2026-10-28',
-  page: 'v2.1'
+  page: 'v2.3'
 };
 (function () {
   var L = window.LEADS, d = document.documentElement, q = location.search, mode = L.entry;
@@ -1817,7 +1821,8 @@ html.ads-ask .footer { padding-bottom: calc(var(--ads-h, 150px) + 40px); }
     amazon: ['Wait! Free bonus', 'Get your FREE bonus before you go', '24 Myth-Buster Cards to print + a first peek at Book 2.', 'Get my bonus & go to Amazon', 'No thanks, just take me to Amazon'],
     game: ['Liked the game?', 'Print 24 more cards, free', 'Play True or False? at home with 24 Myth-Buster Cards straight from the book.', 'Get my free cards', 'Maybe later'],
     exit: ['Before you go', 'Take 24 free Myth-Buster Cards with you', 'Print them and play True or False? at dinner, in the car or anywhere curious kids are.', 'Get my free cards', 'No thanks'],
-    gift: ['Free printable', '24 Myth-Buster Cards', 'Play True or False? at home with 24 cards straight from the book, plus a scoreboard and a certificate to color.', 'Get my free cards', 'Maybe later']
+    gift: ['Free printable', '24 Myth-Buster Cards', 'Play True or False? at home with 24 cards straight from the book, plus a scoreboard and a certificate to color.', 'Get my free cards', 'Maybe later'],
+    welcome: ['A free gift for you', '24 Myth-Buster Cards, free', 'Print them and play True or False? at dinner, in the car or anywhere curious kids are. Every card comes from the pages of 100,000 Whys for Kids.', 'Get my free cards', 'No thanks, keep browsing']
   };
   let popCtx = '', popUrl = '', popReturn = null;
   function openPop(ctx, url) {
@@ -1882,7 +1887,7 @@ html.ads-ask .footer { padding-bottom: calc(var(--ads-h, 150px) + 40px); }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href*="amazon.com/dp/"]');
     if (!a || a.closest('#pop')) return;
-    if (hasLead() || isMinor() || !L.beforeAmazon) { sess.set('whys-amz', '1'); track('AmazonClick', { via: 'direct' }); return; }
+    if (hasLead() || isMinor() || !L.beforeAmazon || sess.get('whys-pop-seen')) { sess.set('whys-amz', '1'); track('AmazonClick', { via: 'direct' }); return; }
     e.preventDefault();
     openPop('amazon', a.href);
   });
@@ -1897,6 +1902,18 @@ html.ads-ask .footer { padding-bottom: calc(var(--ads-h, 150px) + 40px); }
       sess.set('whys-exit', '1');
       openPop('exit');
     });
+  }
+
+  // free entry: a few seconds after arrival, one invitation to take the free cards (once per visit)
+  const welcomeDelay = Number(L.welcomePop) || 0;
+  if (welcomeDelay > 0 && root.classList.contains('unlocked')) {
+    const tryWelcome = () => {
+      if (hasLead() || isMinor() || sess.get('whys-pop-seen') || sess.get('whys-amz')) return;
+      const lb = byId('lightbox');
+      if (!pop.hidden || (lb && !lb.hidden) || document.hidden) { setTimeout(tryWelcome, 2000); return; }
+      openPop('welcome');
+    };
+    setTimeout(tryWelcome, welcomeDelay * 1000);
   }
 
 
