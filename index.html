@@ -38,6 +38,12 @@ h1{font-family:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;font-we
 @media (max-width:560px){.book p{display:none}.go{padding:10px 14px}}
 footer{text-align:center;padding:20px;font-size:1rem;color:#CFC8F2}
 footer a{color:#FFC93C}
+.bon{margin:40px auto 0;max-width:860px;text-align:left;background:rgb(255 255 255/.07);border:2px solid #FFC93C;border-radius:22px;padding:clamp(18px,3vw,32px)}
+.bon h2{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;color:#FFC93C;font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 8px;text-align:center}
+.bon p{margin:0 0 14px;font-size:1.2rem;color:#F6F2FF}
+.bon ul{margin:0 0 18px;padding-left:24px;font-size:1.15rem;color:#E3DDFB}.bon li{margin:4px 0}
+.bon .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.bon .go{text-decoration:none}.bon .go.off{background:rgb(255 255 255/.15);color:#fff;box-shadow:none}
 </style>
 </head>
 <body>
@@ -61,6 +67,20 @@ footer a{color:#FFC93C}
       <span class="go">See Book 2 →</span>
     </a>
   </div>
+  <section class="bon" aria-labelledby="bon-t">
+    <h2 id="bon-t">Free bonuses with the book</h2>
+    <p>Want the bonuses for free? Here is what you get:</p>
+    <ul>
+<li><b>25 interactive science simulations</b> from both books</li>
+<li><b>469 True-or-False challenges</b> (myths and mind-blowing facts)</li>
+<li><b>2 printable activity books</b> (ages 5–10 and ages 11–14)</li>
+<li><b>8 ready-to-teach lesson plans</b> for teachers and homeschoolers</li>
+<li><b>48 Myth-Buster cards</b> to print and play (24 per book)</li>
+<li><b>The Why Passport</b> reading tracker</li>
+    </ul>
+    <p>To get them, just click the link below and buy the book. The bonus page is inside it.</p>
+    <div class="row"><a class="go" href="https://www.amazon.com/dp/B0HH9YSD8H" target="_blank" rel="noopener">Buy Book 1 (ages 5–10) on Amazon</a><a class="go off" id="b2buy" href="/book-2/#formats">Book 2 (ages 11–14): coming soon on Amazon</a></div>
+  </section>
 </main>
 <footer>By Theo Tolland · <a href="/privacy.html">Privacy policy</a> · <a href="mailto:theotolland.1@gmail.com">theotolland.1@gmail.com</a></footer>
 </body>
