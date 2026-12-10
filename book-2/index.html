@@ -44,8 +44,7 @@
 window.BOOK2 = {
   paperback: { url: '', price: '' },
   hardcover: { url: '', price: '' },
-  kindle:    { url: '', price: '' },
-  bonusUrl: 'https://bonus.100000whyskids.com'
+  kindle:    { url: '', price: '' }
 };
 </script>
 <style>
@@ -174,6 +173,7 @@ dialog p{color:#fff;text-align:center;margin:10px 0 0;font-size:1.05rem}
 /* bonus */
 .bonus{background:linear-gradient(135deg,#7B2FF7,#D7263D);color:#fff;text-align:center}
 .bonus h2{color:#fff}
+.bonlist{text-align:left;max-width:34em;margin:0 auto 22px;font-size:1.2rem;padding-left:24px}.bonlist li{margin:5px 0}
 .bonus p{font-size:1.3rem;max-width:36em;margin:0 auto 24px}
 
 /* faq */
@@ -309,9 +309,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <section class="bonus" aria-labelledby="b-t">
   <div class="wrap">
-    <h2 id="b-t">Free bonuses for readers</h2>
-    <p>The book has a QR code on pages 182 and 184. It opens the free bonus page, which you can also visit right now.</p>
-    <a class="btn btn-gold" href="https://bonus.100000whyskids.com">Go to the bonus page</a>
+    <h2 id="b-t">Free bonuses with the book</h2>
+    <p>Want the bonuses for free? Here is what you get:</p>
+    <ul class="bonlist">
+<li><b>25 interactive science simulations</b> from both books</li>
+<li><b>469 True-or-False challenges</b> (myths and mind-blowing facts)</li>
+<li><b>2 printable activity books</b> (ages 5–10 and ages 11–14)</li>
+<li><b>8 ready-to-teach lesson plans</b> for teachers and homeschoolers</li>
+<li><b>48 Myth-Buster cards</b> to print and play (24 per book)</li>
+<li><b>The Why Passport</b> reading tracker</li>
+    </ul>
+    <p>To get them, just click the link below and buy the book. The bonus page is inside it.</p>
+    <a class="btn btn-gold" id="bonusBuy" href="#formats">Coming soon on Amazon</a>
   </div>
 </section>
 
@@ -364,6 +373,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   if (live) {
     var first = B.paperback.url || B.hardcover.url || B.kindle.url;
     var hb = document.getElementById('heroBuy'); hb.textContent = 'Buy on Amazon'; hb.href = first; hb.target = '_blank'; hb.rel = 'noopener';
+    var bb = document.getElementById('bonusBuy'); bb.textContent = 'Buy the book on Amazon'; bb.href = first; bb.target = '_blank'; bb.rel = 'noopener';
     document.getElementById('heroNote').textContent = 'Paperback, hardcover and Kindle on Amazon.com.';
     document.getElementById('fmtIntro').textContent = 'Paperback, hardcover and Kindle, on Amazon.com.';
   }
